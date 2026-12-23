@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maintenance Coordinator Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555b66,#9aa1ad);--line:light-dark(#dde0e6,#2a2f38);--card:light-dark(#fff,#161a21);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#6fb1ec);--ok:light-dark(#e7f0f8,#13263a);--no:light-dark(#fbe9ea,#3a1518)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Literata,Georgia,serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:40px 16px 28px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600;margin:0 0 12px}
+header p{margin:0 0 6px;max-width:64ch;opacity:.94}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;align-items:center;padding-block:10px;overflow-x:auto}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}
+nav button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+nav .t{margin-inline-start:auto;flex:none;color:var(--mute);font-size:14px;padding-inline-start:8px}
+main{padding:24px 0 64px}
+h2{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:600}
+h3{font-size:20px;line-height:1.3;margin:0 0 10px;font-weight:600}
+.lead{color:var(--mute);margin:0 0 20px}
+.q,.task{border-top:1px solid var(--line);padding:24px 0}
+.n{color:var(--red);font-weight:600;font-size:14px;margin:0 0 4px}
+.case{color:var(--mute);font-size:14px;margin:0 0 6px}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:12px 14px;min-height:44px;line-height:1.4;font:inherit;cursor:pointer}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok);border:2px solid var(--blue)}
+.opt.wrong{background:var(--no);border:2px solid var(--red)}
+.why{margin-top:12px;padding:12px 14px;border-inline-start:4px solid var(--blue);background:var(--ok);border-radius:0 8px 8px 0}
+.why.no{border-color:var(--red);background:var(--no)}
+.brief{background:var(--ok);border-radius:8px;padding:16px 18px;margin:0 0 8px}
+.brief p{margin:0 0 8px}.brief p:last-child{margin:0}
+.brief ul{margin:6px 0 0;padding-inline-start:20px}
+textarea,input[type=text]{width:100%;font:16px/1.5 Literata,Georgia,serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+textarea{min-height:170px;resize:vertical}
+textarea.short{min-height:70px}
+textarea:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:8px;padding:10px 16px;min-height:44px;font:inherit;cursor:pointer}
+.btn.ghost{background:var(--card);color:var(--blue)}
+.count{color:var(--mute);font-size:14px}
+.count.over{color:var(--red);font-weight:600}
+.model{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.model pre{white-space:pre-wrap;font:15px/1.55 Literata,Georgia,serif;margin:6px 0 12px;padding:12px;background:var(--ok);border-radius:6px}
+.model label{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.model input{width:20px;height:20px;margin-top:3px;flex:none}
+.score{font-size:42px;font-weight:600;line-height:1.05;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:16px 0}
+.box{border:1px solid var(--line);border-radius:8px;padding:16px}
+.box b{display:block;font-size:26px;color:var(--blue)}
+.mod{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:0 0 12px;display:grid;gap:4px}
+.mod span{color:var(--mute);font-size:14px}
+footer{color:var(--mute);font-size:14px;padding-bottom:40px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Maintenance Coordinator Training</h1>
+<p>Four modules built from real tickets in the buildings we manage. Plan about 3 hours. Your answers save in this browser as you go.</p>
+<p>When you finish, open "Finish" and send your answers to Arlinda.</p>
+</div></header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="view"></main>
+<footer class="wrap">Scenarios are based on real tickets. Tenant and owner names are left out, and some details were changed for practice.</footer>
+<script>
+{
+const KEY='mct-training-v1';
+const MODS=[
+{id:'start',name:'Start'},
+{id:'m1',name:'1. Basics quiz',time:'25 min'},
+{id:'m2',name:'2. Who is responsible',time:'20 min'},
+{id:'m3',name:'3. Case scenarios',time:'2 hours'},
+{id:'m4',name:'4. Quick notes',time:'20 min'},
+{id:'end',name:'Finish'}];
+
+const M1=[
+{c:'184 Kent Avenue, new ticket',q:'A tenant submits a ticket: a cracked pipe under the kitchen sink, and they cannot use the sink. What do you do first?',o:['Book a plumber right away without replying','Reply the same day: ask for photos, when it started, availability and permission to enter','Wait until the tenant follows up','Forward the ticket to the owner'],a:1,w:'Every ticket gets a reply the same day. Photos, timing and access are what you need before anyone can be sent.'},
+{c:'Who tells the owner',q:'A repair will cost the owner money. Who informs the owner?',o:['You, by email','You, by phone','The leasing team','The vendor'],a:2,w:'Maintenance never contacts owners. We send the facts to the leasing team, and they inform the owner.'},
+{c:'Closing tickets',q:'When may maintenance mark a ticket Completed in AppFolio?',o:['As soon as the vendor says the work is done','Only when no bill is needed: tenant responsibility, fixed by the building, or no vendor involved','After the owner pays','Never'],a:1,w:'We close only no-bill tickets: Mark Completed, tick No Bill Needed, and write a one-line reason. Anything with a cost goes to leasing.'},
+{c:'Before the work',q:'A vendor quotes $430 for a repair that is not an emergency. What is the next step?',o:['Book the work now','Send the quote to the leasing team and wait for owner approval','Ask the tenant to approve it','Pay the vendor a deposit'],a:1,w:'Non-emergency owner costs are approved before the work: quote in writing, then leasing gets owner approval, then we book.'},
+{c:'After the work',q:'Which of these belongs in a DETAILS email?',o:['Your guess about the cost','What the tenant reported, what was done and by whom, the result, the total cost, and the invoice','Only the vendor\'s phone number','The owner\'s bank details'],a:1,w:'A DETAILS email is facts only: issue, action, vendor, result, total and invoice attached. It goes to the leasing team.'},
+{c:'1 City Point and 184 Kent',q:'A leak is coming from the unit above in one of these two buildings. What is different here?',o:['Nothing, book our plumber','Ask the tenant to also submit a request in BuildingLink, and follow up with the building\'s maintenance team','Call the owner','These buildings do not allow tickets'],a:1,w:'Both buildings have an on-site team and BuildingLink. Building issues go through them, and their updates arrive in our inbox.'},
+{c:'Phone calls',q:'A vendor agrees on the phone to come Monday at 9:00. What do you do?',o:['Nothing, the call is enough','Confirm the date in writing with the vendor and the tenant, and add an AppFolio note','Tell only the tenant','Wait until Monday to see if they come'],a:1,w:'Dates, prices and approvals must be in writing. Every call or WhatsApp decision goes into the AppFolio notes.'},
+{c:'Writing notes',q:'You are not sure which vendor did a repair. What do you write in the AppFolio note?',o:['Your best guess','Nothing until you check the emails or ask, then only what is confirmed','The vendor we usually use','Copy an older note'],a:1,w:'A wrong note causes real problems for the team. Check the emails first, or ask, and write only what you can confirm.'},
+{c:'Legal topics',q:'A tenant emails about a settlement and copies their attorney. What do you do?',o:['Reply with your opinion','Promise them what they ask for','Do not answer the substance; escalate to Arlinda','Forward it to the owner'],a:2,w:'Legal matters are not decided by maintenance. Escalate, and never confirm facts you have not verified.'},
+{c:'AppFolio status',q:'What does Ready to Bill mean on a work order?',o:['The tenant must pay','The work is done and there is a cost; billing takes it from here','The vendor has not come yet','The ticket is cancelled'],a:1,w:'Ready to Bill hands the ticket to billing. Maintenance does not bill in AppFolio.'},
+{c:'Newer appliances',q:'A dishwasher in a newer building is not secured and leans forward. Before booking a paid repair, what do you check?',o:['Nothing','Whether it is under warranty or an installation issue','The tenant\'s rent history','Whether the owner likes the brand'],a:1,w:'A warranty or an installation defect can mean no cost to the owner. Ask the building or developer for the bill of sale or install date first.'},
+{c:'Emergencies',q:'Which of these is an emergency where you act first and inform leasing the same day?',o:['A loose cabinet handle','No hot water in December','A scratched floor','A request to repaint'],a:1,w:'Active leaks, no water, no heat or hot water in winter, gas smell: act first, then tell leasing the expected cost the same day.'},
+{c:'Communication',q:'A decision was made with a vendor on WhatsApp. Where must it also be recorded?',o:['Nowhere','In the AppFolio notes of the ticket','In a personal notebook','Only in Hiver'],a:1,w:'AppFolio is the history of every ticket. Anyone on the team must be able to read what happened there.'},
+{c:'Shared inbox',q:'You reply to a tenant. Which address do you use?',o:['Your personal Gmail','The maintenance@ shared inbox','A WhatsApp voice note only','The owner\'s email'],a:1,w:'All maintenance email goes from maintenance@, so the whole team sees the thread in Hiver.'},
+{c:'Promises',q:'The tenant asks when the repair will happen, but the vendor has not confirmed. What do you say?',o:['"Tomorrow for sure"','That we are waiting for the vendor to confirm and will update them as soon as we hear back','Nothing','"Next week" to calm them down'],a:1,w:'Never promise a date or a cost you do not have in writing. Say what you are waiting for and when you will update them.'}
+];
+
+const M2=[
+['A leak from the roof or the unit above','b'],
+['The unit\'s dishwasher stops working','o'],
+['Building intercom and buzzer are down','b'],
+['A tenant wants to install baby gates','t'],
+['The unit\'s own water heater in a condo needs repair','o'],
+['Brown water from every tap in the building','b'],
+['The oven knob is broken','o'],
+['A toilet clogged by something the tenant flushed','t'],
+['A shared pipe in the wall behind the bathroom leaks','b'],
+['The bedroom HVAC unit is not cooling','o'],
+['Light bulbs need replacing','t'],
+['A pipe installed badly when the building was built (new building)','d']
+];
+const WHO={b:'Building',o:'Owner',t:'Tenant',d:'Developer / sponsor'};
+const M2W={b:'Shared or building systems are the building\'s. Contact the super or management.',o:'Things inside the unit that belong to it are the owner\'s. Vendor, approval, DETAILS email.',t:'Caused or installed by the tenant, or small consumables. Explain politely, no vendor.',d:'Construction defects in a newer building go to the developer, through building management.'};
+
+const M3=[
+{t:'Case 1: dishwasher at 184 Kent Avenue',b:['The tenant in D611 submits a ticket: "The dishwasher will not work. The lights keep blinking and the drain keeps running until we turn it off."','You have no photos, no availability, and you do not know the model.'],
+tasks:[
+{id:'c1a',p:'Write your first reply to the tenant.',m:'Hi [Tenant],\n\nThank you for submitting your service request. To help us coordinate the right service, could you please send us:\n\n- A short video of the dishwasher showing the blinking lights\n- A photo of the model and serial number label (usually on the inside edge of the door)\n- Your availability for the next few days, and whether we have permission to enter if you are not home\n\nBest,',c:['Same-day, polite tone','Asks for a video or photos','Asks for model / serial number','Asks for availability and permission to enter','No promise of a date']},
+{id:'c1b',p:'Who is responsible, and what are your next three steps?',m:'Owner: it is the unit\'s appliance.\n1. Check whether it is under warranty (model, install date).\n2. Book our appliance vendor and get the price or quote before work.\n3. Send the quote to the leasing team for owner approval, then schedule with the tenant.',c:['Says owner','Checks warranty first','Gets a quote before work','Sends to leasing for approval']}]},
+{t:'Case 2: HVAC repair at 445 West 19th Street',b:['The tenant in 5B reported the bedroom HVAC unit was not working.','Our HVAC vendor inspected, cleaned the unit and replaced a part. The tenant confirmed it is working. The vendor\'s invoice is $430.06.'],
+tasks:[
+{id:'c2a',p:'Write the DETAILS email to the leasing team (subject and body).',m:'Subject: 445 West 19th Street - 5B - HVAC Issue - Service Request #3500 DETAILS\n\nHi Team,\n\nThe tenant reported that the HVAC unit in the bedroom was not working. Our HVAC vendor inspected the unit, cleaned it and replaced the faulty part. The tenant confirmed the unit is now working.\n\nThe total cost is $430.06. The invoice is attached.\n\nPlease inform the owner.\n\nBest,',c:['Subject has address, unit, issue, SR number and DETAILS','Says what the tenant reported','Says what was done and by whom','Says the result (tenant confirmed)','Exact total $430.06 and invoice attached','Asks leasing to inform the owner','No guesses, no extra opinions']},
+{id:'c2b',p:'The ticket now has a cost. Do you mark it Completed? Explain in one or two sentences.',m:'No. There is a cost to the owner, so maintenance does not close it. We send the DETAILS email and leasing / billing takes it from there.',c:['Says no','Explains: cost goes to leasing / billing']}]},
+{t:'Case 3: no water at 1 Wall Street Court',b:['The tenants in 201 report no water in the bathroom. The kitchen works. They sent a video.','The interim super came on Friday but could not fix it. He said a plumber would come Monday. Nobody came.'],
+tasks:[
+{id:'c3a',p:'Write an email to building management. Be firm and polite.',m:'Hi [Name],\n\nWe manage Unit 201 on behalf of the owner. The tenants have had no water in the bathroom for several days (video attached). The interim superintendent inspected on Friday but could not resolve it, and the plumber expected today did not come by.\n\nThis issue has been pending for several days. Could you please confirm when a plumber will visit the apartment tomorrow?\n\nBest,',c:['Says we manage the unit for the owner','Facts: what, since when, who already came','Video attached','Firm: asks for a confirmed visit','Polite, no blame']},
+{id:'c3b',p:'Write a short update to the tenants.',m:'Hi [Tenants],\n\nThank you for letting us know, and we understand your frustration. We have followed up with building management and asked for a plumber to come by tomorrow. We will keep following up and update you as soon as we have a time.\n\nBest,',c:['Acknowledges the frustration','Says what we did','No promised time we do not have','Says when they will hear from us']},
+{id:'c3c',p:'Write the AppFolio note for today.',m:'Followed up with building management: plumber did not come today as expected. Requested a visit for tomorrow. Tenants updated.',c:['Short, factual','What happened and what is next','Who was contacted']}]},
+{t:'Case 4: no hot water at 204 Withers Street',b:['December. The tenant in 2B has had no hot water since last night.','Building management replies: it is a condo, the water heater is in your unit, and they would charge $120/hour if they service it.','Our plumber can come today 1:00 to 2:00 PM. The visit will probably cost around $450.'],
+tasks:[
+{id:'c4a',p:'Do you wait for owner approval? What do you do, in order?',m:'No, it is an emergency (no hot water in winter).\n1. Book our plumber for today and confirm access with the tenant.\n2. Same day, tell the leasing team: what happened, that the water heater is the unit\'s, and the expected cost.\n3. After the visit, confirm with the tenant that hot water is back.\n4. Send the DETAILS email with the invoice.',c:['Says emergency, act first','Books the plumber and confirms access','Tells leasing the expected cost the same day','Confirms the result with the tenant','DETAILS email after']},
+{id:'c4b',p:'Write the same-day message to the leasing team before the invoice arrives.',m:'Hi Team,\n\n204 Withers Street - 2B: the tenant has had no hot water since last night. Building management confirmed the water heater belongs to the unit (condo). Given the cold weather, we booked our plumber for today 1:00 to 2:00 PM. Expected cost is around $450; we will send the invoice once received.\n\nPlease inform the owner.\n\nBest,',c:['Address and unit','Why it is an owner cost','Why we did not wait (emergency)','Expected cost','Asks leasing to inform the owner']},
+{id:'c4c',p:'The plumber raised the temperature setting and hot water is back. The invoice is $460 including a $10 processing fee. Write the DETAILS email.',m:'Subject: 204 Withers Street - 2B - Water Heater Issue DETAILS\n\nHi Team,\n\nThe tenant reported no hot water. Building management confirmed each apartment has its own water heater. Given the urgency and the cold weather, our plumber inspected it today and found the temperature setting was too low. He adjusted it, and the tenant confirmed hot water is restored.\n\nThe total cost is $460, including the $10 processing fee. The invoice is attached.\n\nPlease inform the owner.\n\nBest,',c:['What reported, what found, what done','Result confirmed by the tenant','Exact $460 and the $10 fee','Invoice attached','Asks leasing to inform the owner']}]},
+{t:'Case 5: staircase at 235 8th Street',b:['The tenants say the spindles on their staircase are almost 10 inches apart and ask us to fix them before their baby starts walking.','You check: it is the original staircase and no change is required of the owner.'],
+tasks:[
+{id:'c5a',p:'Write the reply to the tenants. Do not involve the owner.',m:'Hi [Tenants],\n\nThank you for reaching out. The staircase is original to the apartment and no change is required. If you would like extra safety for your baby, you are welcome to install removable baby-proofing at your own cost. Please make sure it is removed when you move out, without damage.\n\nBest,',c:['Kind tone','Clear: no change required','Offers the option at their own cost','Must be removable and removed at move-out','Does not mention the owner']},
+{id:'c5b',p:'Write the Mark Completed reason (140 characters or less).',limit:140,m:'Original staircase, no change required. Tenant emailed 12/14: may install removable baby-proofing at own cost.',c:['140 characters or less','Says why no bill','Says what the tenant was told']}]},
+{t:'Case 6: ceiling leak at 303 South 4th Street',b:['Morning email from the tenants in #2: water poured through the kitchen ceiling last night. The roof had standing water. Their upstairs neighbour helped. They attached videos. No AppFolio ticket.'],
+tasks:[
+{id:'c6a',p:'Write your reply to the tenants.',m:'Hi [Tenants],\n\nThank you for letting us know, and we are sorry you had to deal with this last night.\n\nPlease submit a service request through AppFolio for the kitchen ceiling leak, so it can be tracked properly. In the meantime, could you please confirm:\n\n- Is the ceiling still leaking at the moment?\n- Are the videos you attached from last night?\n- If possible, please send us a current video of the ceiling.\n\nWe will keep you updated.\n\nBest,',c:['Sympathetic opening','Asks for an AppFolio ticket','Asks if it is still leaking','Asks for a current video','No promise of who pays or when']},
+{id:'c6b',p:'List what you need to find out before booking anyone.',m:'- Is it still leaking (active emergency or not)?\n- Is the roof cleared?\n- Who is responsible for the roof and repairs (building / owner), and who coordinates?\n- Is anything else damaged (electrical, other rooms)?\n- Tenant availability and access.',c:['Still leaking?','Roof status','Who is responsible / coordinates','Other damage','Access']}]},
+{t:'Case 7: frustrated tenant at 177 Thompson',b:['Roof leak repairs in #18 are delayed because several parties are involved and the contractor has not confirmed a date.','The tenant writes: "Why does the payment need to be processed to schedule repairs? Most vendors would still schedule."'],
+tasks:[
+{id:'c7a',p:'Write a calm reply that does not blame anyone and does not promise a date.',m:'Hi [Tenant],\n\nThank you for your patience, and I understand the frustration with the timeline. This repair involves several parties, which is why it is taking longer than we would like. We are in direct contact with everyone involved and are waiting for the contractor to confirm a date.\n\nAs soon as we have it, we will reach out to coordinate access with you.\n\nBest,',c:['Acknowledges frustration','No blame on owner or vendor','No internal payment details','No promised date','Next step: we will contact them with the date']}]},
+{t:'Case 8: vendor window does not fit at 235 8th Street',b:['Oven knob repair. The tenant is only available Thursday 1:00 to 5:00 PM.','The vendor says they can only come Thursday 11:00 AM to 3:00 PM.'],
+tasks:[
+{id:'c8a',p:'What do you do, and what do you write to the tenant?',m:'Ask the vendor for a window inside the tenant\'s availability, or the next day that fits. If none, offer the tenant the vendor\'s options or ask for permission to enter.\n\nHi [Tenant],\n\nWe heard back from the vendor: their only availability Thursday is 11:00 AM to 3:00 PM. Since that does not work for you, we have asked them for Friday and will confirm the time window as soon as they reply. If it helps, we can also proceed with permission to enter while you are out.\n\nBest,',c:['Tries to match the tenant first','Offers permission to enter as an option','Tells the tenant clearly','Promises only the next update']},
+{id:'c8b',p:'Write the AppFolio note.',m:'Vendor only available Thu 11 AM to 3 PM, outside tenant availability. Asked vendor for Friday; tenant informed.',c:['Short','Facts and next step']}]},
+{t:'Case 9: pipe repair under the sink at 204 Withers Street',b:['Our plumber fixed a leaking pipe under the sink in 2B. The leak is resolved. The invoice is $285 and the plumber is paid by Zelle.'],
+tasks:[
+{id:'c9a',p:'Write the vendor payment request email (subject and body).',m:'Subject: Zelle Request - 204 Withers Street - 2B - Leaking Pipe Repair ($285.00)\n\nHi [Name],\n\nOur plumber has completed the pipe repair in the apartment, and the total invoice amount is $285.00. The owner has been invoiced. Please send a Zelle payment of $285.00 to [vendor Zelle details]. The invoice is attached.\n\nBest,',c:['Subject with address, unit, work and amount','Exact amount','Vendor payment details','Invoice attached']},
+{id:'c9b',p:'Write the DETAILS email to the leasing team.',m:'Subject: 204 Withers Street - 2B - Leaking Pipe DETAILS\n\nHi Team,\n\nThe tenant reported a leaking pipe under the sink. Our plumber inspected it, completed the necessary repair, and the leak has been resolved.\n\nThe total cost for the repair is $285. The invoice is attached.\n\nPlease inform the owner.\n\nBest,',c:['Issue, action, result','Exact $285','Invoice attached','Asks leasing to inform the owner']}]}
+];
+
+const M4=[
+{id:'n1',p:'The tenant called: the leak stopped, but the ceiling stain is still there. Write the AppFolio note.',m:'Tenant called: leak has stopped, ceiling stain remains. Will ask the vendor to inspect before painting.',c:['Who said it','What changed','Next step']},
+{id:'n2',p:'The building super says the issue is from the unit above and they will handle it. Write the AppFolio note.',m:'Super confirmed the leak comes from the unit above; building will handle the repair. Following up tomorrow.',c:['Source of the information','Responsibility','Follow-up date']},
+{id:'n3',p:'Write a Mark Completed reason for a tenant who fixed a tripped breaker themselves (140 characters or less).',limit:140,m:'Tenant reset the tripped breaker; power restored. No vendor needed.',c:['140 characters or less','Why no bill']},
+{id:'n4',p:'Write a two-line WhatsApp to a vendor to book a visit.',m:'Hi, can you inspect a leaking kitchen faucet at [address, unit]? Tenant available Tue 10 AM to 1 PM. Please send the price before starting.',c:['Short','Address and unit','Availability','Price before work']}
+];
+
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.mc=S.mc||{};S.who=S.who||{};S.txt=S.txt||{};S.chk=S.chk||{};S.show=S.show||{};S.tab=S.tab||'start';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const allTasks=()=>[...M3.flatMap(c=>c.tasks),...M4];
+
+function tabs(){$('tabs').innerHTML=MODS.map(m=>`<button type="button" data-tab="${m.id}" class="${S.tab===m.id?'on':''}">${m.name}</button>`).join('')+`<span class="t" id="clock"></span>`;tick();}
+function tick(){const el=$('clock');if(!el||!S.started)return;const m=Math.floor((Date.now()-S.started)/60000);el.textContent=`Time: ${Math.floor(m/60)}h ${m%60}m`;}
+setInterval(tick,30000);
+
+function mcScore(){return Object.entries(S.mc).filter(([i,g])=>M1[i].a===g).length}
+function whoScore(){return Object.entries(S.who).filter(([i,g])=>M2[i][1]===g).length}
+
+function taskHTML(t){
+ const v=S.txt[t.id]||'',sh=S.show[t.id],len=v.length;
+ return `<div class="task"><h3>${esc(t.p)}</h3><textarea id="${t.id}" class="${t.limit?'short':''}" data-t="${t.id}" placeholder="Write your answer here">${esc(v)}</textarea>
+ <div class="row">${t.limit?`<span class="count${len>t.limit?' over':''}" id="cnt-${t.id}">${len} / ${t.limit}</span>`:''}<button type="button" class="btn ghost" data-show="${t.id}">${sh?'Hide model answer':'Compare with model answer'}</button></div>
+ ${sh?`<div class="model"><b>Model answer</b><pre>${esc(t.m)}</pre><b>Check your answer: tick what you did</b>${t.c.map((c,k)=>`<label><input type="checkbox" data-chk="${t.id}:${k}"${S.chk[t.id+':'+k]?' checked':''}> ${esc(c)}</label>`).join('')}</div>`:''}</div>`;
+}
+
+function view(){
+ const v=$('view');const t=S.tab;
+ if(t==='start'){
+  v.innerHTML=`<h2>Before you start</h2><p class="lead">Read the Onboarding Guide first. Then work through the modules in order. Write your answers as you would really send them.</p>
+  <div class="box" style="margin-bottom:16px"><label for="name"><b style="font-size:16px;color:var(--ink)">Your name</b></label><input type="text" id="name" value="${esc(S.name||'')}" placeholder="First and last name"></div>
+  ${MODS.filter(m=>m.time).map(m=>`<div class="mod"><b>${m.name}</b><span>About ${m.time}</span></div>`).join('')}
+  <div class="row"><button type="button" class="btn" data-tab="m1">Start module 1</button></div>`;
+ }else if(t==='m1'){
+  v.innerHTML=`<h2>Basics quiz</h2><p class="lead">${M1.length} questions. Pick one answer; you will see right away if it is right and why. Score: ${mcScore()} of ${Object.keys(S.mc).length} answered.</p>`+M1.map((x,i)=>{const g=S.mc[i];return `<div class="q"><p class="n">Question ${i+1}</p><p class="case">${esc(x.c)}</p><h3>${esc(x.q)}</h3><div class="opts">${x.o.map((o,j)=>`<button type="button" class="opt${g==null?'':j===x.a?' right':j===g?' wrong':''}" data-mc="${i}:${j}"${g==null?'':' disabled'}>${esc(o)}</button>`).join('')}</div>${g==null?'':`<div class="why${g===x.a?'':' no'}"><b>${g===x.a?'Correct.':'Not quite.'}</b> ${esc(x.w)}</div>`}</div>`}).join('')+`<div class="row"><button type="button" class="btn" data-tab="m2">Next: module 2</button></div>`;
+ }else if(t==='m2'){
+  v.innerHTML=`<h2>Who is responsible</h2><p class="lead">For each issue, choose who is responsible. Score: ${whoScore()} of ${Object.keys(S.who).length} answered.</p>`+M2.map(([s,a],i)=>{const g=S.who[i];return `<div class="q"><p class="n">Issue ${i+1}</p><h3>${esc(s)}</h3><div class="opts">${Object.keys(WHO).map(k=>`<button type="button" class="opt${g==null?'':k===a?' right':k===g?' wrong':''}" data-who="${i}:${k}"${g==null?'':' disabled'}>${WHO[k]}</button>`).join('')}</div>${g==null?'':`<div class="why${g===a?'':' no'}"><b>${g===a?'Correct.':'Answer: '+WHO[a]+'.'}</b> ${esc(M2W[a])}</div>`}</div>`}).join('')+`<div class="row"><button type="button" class="btn" data-tab="m3">Next: module 3</button></div>`;
+ }else if(t==='m3'){
+  v.innerHTML=`<h2>Case scenarios</h2><p class="lead">${M3.length} real cases. Read the case, write your answer, then compare with the model answer and tick what you covered. Take your time: this is the main part.</p>`+M3.map(c=>`<section class="q"><h3 style="font-size:24px">${esc(c.t)}</h3><div class="brief">${c.b.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${c.tasks.map(taskHTML).join('')}</section>`).join('')+`<div class="row"><button type="button" class="btn" data-tab="m4">Next: module 4</button></div>`;
+ }else if(t==='m4'){
+  v.innerHTML=`<h2>Quick notes</h2><p class="lead">Short notes and messages, the kind you write many times a day.</p>`+M4.map(taskHTML).join('')+`<div class="row"><button type="button" class="btn" data-tab="end">Finish</button></div>`;
+ }else{
+  const tasks=allTasks(),done=tasks.filter(x=>(S.txt[x.id]||'').trim()).length;
+  const ck=tasks.reduce((a,x)=>a+x.c.length,0),ok=Object.values(S.chk).filter(Boolean).length;
+  v.innerHTML=`<h2>Finish</h2><p class="lead">Review your results, then send your answers to Arlinda.</p>
+  <div class="grid"><div class="box">Basics quiz<b>${mcScore()} / ${M1.length}</b></div><div class="box">Who is responsible<b>${whoScore()} / ${M2.length}</b></div><div class="box">Written answers<b>${done} / ${tasks.length}</b></div><div class="box">Checklist points ticked<b>${ok} / ${ck}</b></div></div>
+  <div class="row"><button type="button" class="btn" id="dl">Download my answers (.txt)</button><button type="button" class="btn ghost" id="cp">Copy my answers</button><span class="count" id="msg"></span></div>
+  <p class="lead" style="margin-top:16px">Email the file (or paste the copied text) to Arlinda. Then go over any red answers together.</p>
+  <div class="row"><button type="button" class="btn ghost" id="reset">Start over (clears everything)</button></div>`;
+ }
+ tabs();
+}
+
+function report(){
+ const L=[`MAINTENANCE COORDINATOR TRAINING - ANSWERS`,`Name: ${S.name||'-'}`,`Date: ${new Date().toLocaleString()}`,``,`Basics quiz: ${mcScore()} / ${M1.length}`,`Who is responsible: ${whoScore()} / ${M2.length}`,``];
+ M1.forEach((x,i)=>{const g=S.mc[i];if(g!=null&&g!==x.a)L.push(`Missed Q${i+1}: ${x.q}\n  Answered: ${x.o[g]}\n  Correct: ${x.o[x.a]}`)});
+ M2.forEach(([s,a],i)=>{const g=S.who[i];if(g!=null&&g!==a)L.push(`Missed issue: ${s} - answered ${WHO[g]}, correct ${WHO[a]}`)});
+ L.push('','WRITTEN ANSWERS','');
+ M3.forEach(c=>{L.push('=== '+c.t+' ===');c.tasks.forEach(t=>{L.push('Q: '+t.p,(S.txt[t.id]||'(no answer)'),`Checklist ticked: ${t.c.filter((_,k)=>S.chk[t.id+':'+k]).length}/${t.c.length}`,'')})});
+ L.push('=== Quick notes ===');M4.forEach(t=>L.push('Q: '+t.p,(S.txt[t.id]||'(no answer)'),''));
+ return L.join('\n');
+}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){S.tab=b.dataset.tab;if(S.tab!=='start'&&!S.started)S.started=Date.now();save();view();scrollTo({top:0});return;}
+ if(b.dataset.mc){const[i,j]=b.dataset.mc.split(':').map(Number);S.mc[i]=j;save();view();return;}
+ if(b.dataset.who){const[i,k]=b.dataset.who.split(':');S.who[+i]=k;save();view();return;}
+ if(b.dataset.show){const id=b.dataset.show;S.show[id]=!S.show[id];save();const y=scrollY;view();scrollTo({top:y});return;}
+ if(b.id==='dl'){const blob=new Blob([report()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`training-answers-${(S.name||'new-hire').replace(/\s+/g,'-')}.txt`;document.body.appendChild(a);a.click();a.remove();return;}
+ if(b.id==='cp'){navigator.clipboard?.writeText(report()).then(()=>{$('msg').textContent='Copied.'},()=>{$('msg').textContent='Copy failed: use Download instead.'});return;}
+ if(b.id==='reset'){const t=$('msg');if(b.dataset.sure){S={mc:{},who:{},txt:{},chk:{},show:{},tab:'start'};save();view();}else{b.dataset.sure='1';b.textContent='Click again to confirm: all answers will be deleted';}}
+});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='name'){S.name=el.value;save();return;}
+ if(el.dataset.t){S.txt[el.dataset.t]=el.value;save();const c=$('cnt-'+el.dataset.t);if(c){const t=allTasks().find(x=>x.id===el.dataset.t);c.textContent=`${el.value.length} / ${t.limit}`;c.classList.toggle('over',el.value.length>t.limit);}return;}
+ if(el.dataset.chk){S.chk[el.dataset.chk]=el.checked;save();}
+});
+view();
+}
+</script>
+</body>
+</html>
